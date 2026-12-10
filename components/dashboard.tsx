@@ -22,7 +22,7 @@ export function Dashboard() {
               <span className="text-sm">{c.label}</span>
               <c.icon className="size-5 text-primary" aria-hidden="true" />
             </div>
-            <p className="text-4xl font-bold tracking-tight">
+            <p className="text-4xl font-bold tracking-tight text-primary">
               {c.value}<span className="ml-1 text-lg font-medium text-muted-foreground">{c.unit}</span>
             </p>
             <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">

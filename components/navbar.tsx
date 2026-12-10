@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Menu, Sun, X } from 'lucide-react'
 
 const links = [
@@ -13,6 +13,30 @@ const links = [
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('')
+
+  useEffect(() => {
+    const sections = links
+      .map((l) => document.querySelector(l.href))
+      .filter((el): el is Element => el !== null)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((e) => e.isIntersecting)
+        if (visible) setActive(`#${visible.target.id}`)
+      },
+      { rootMargin: '-30% 0px -60% 0px' },
+    )
+    sections.forEach((s) => observer.observe(s))
+    const onScroll = () => {
+      if (window.scrollY < 200) setActive('')
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6" aria-label="Main">
@@ -25,7 +49,11 @@ export function Navbar() {
         <ul className="hidden items-center gap-1 md:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-primary">
+              <a
+                href={l.href}
+                aria-current={active === l.href ? 'true' : undefined}
+                className={`rounded-md px-3 py-2 text-sm transition-colors hover:text-primary ${active === l.href ? 'bg-primary/10 font-medium text-primary' : 'text-muted-foreground'}`}
+              >
                 {l.label}
               </a>
             </li>
@@ -44,7 +72,7 @@ export function Navbar() {
         <ul className="border-t border-border/60 px-4 py-2 md:hidden">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} onClick={() => setOpen(false)} className="block rounded-md px-3 py-3 text-sm text-muted-foreground hover:text-primary">
+              <a href={l.href} onClick={() => setOpen(false)} aria-current={active === l.href ? 'true' : undefined} className={`block rounded-md px-3 py-3 text-sm hover:text-primary ${active === l.href ? 'bg-primary/10 font-medium text-primary' : 'text-muted-foreground'}`}>
                 {l.label}
               </a>
             </li>

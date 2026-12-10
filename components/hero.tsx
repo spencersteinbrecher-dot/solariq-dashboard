@@ -4,8 +4,9 @@ import { ArrowRight, BookOpen } from 'lucide-react'
 export function Hero() {
   return (
     <section id="top" className="relative isolate overflow-hidden">
-      <Image src="/images/solar-hero.png" alt="Rows of solar panels at dusk" fill priority className="-z-20 object-cover opacity-50" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background/40 via-background/70 to-background" />
+      <Image src="/images/solar-hero.png" alt="Rows of solar panels at dusk" fill priority className="-z-20 object-cover opacity-75 brightness-110 saturate-110" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background/85 via-background/50 to-background/10" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-background/30 to-background" />
       <div className="mx-auto max-w-6xl px-4 pb-24 pt-24 sm:px-6 sm:pt-32">
         <p className="fade-up mb-4 text-sm font-medium uppercase tracking-widest text-primary">SolarIQ — Intelligent Solar Panel Monitoring</p>
         <h1 className="fade-up max-w-3xl text-balance text-5xl font-bold tracking-tight sm:text-7xl" style={{ animationDelay: '0.1s' }}>
