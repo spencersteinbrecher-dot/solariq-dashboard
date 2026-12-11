@@ -4,8 +4,8 @@ import { SectionHeading } from './section-heading'
 
 export function Dashboard() {
   const totalW = panels.reduce((s, p) => s + p.powerW, 0)
-  const avgHealth = Math.round(panels.reduce((s, p) => s + p.health, 0) / panels.length)
   const healthy = panels.filter((p) => p.status === 'healthy').length
+  const avgHealth = Math.round((healthy / panels.length) * 100)
   const cards = [
     { icon: Zap, label: 'Current power', value: (totalW / 1000).toFixed(2), unit: 'kW', sub: 'Simulated array output' },
     { icon: BatteryCharging, label: 'Daily generation', value: '21.4', unit: 'kWh', sub: 'Simulated, today so far' },
