@@ -10,7 +10,7 @@ export function Hero() {
       <div className="mx-auto max-w-6xl px-4 pb-24 pt-24 sm:px-6 sm:pt-32">
         <p className="fade-up mb-4 text-sm font-medium uppercase tracking-widest text-primary">SolarIQ — Intelligent Solar Panel Monitoring</p>
         <h1 className="fade-up max-w-3xl text-balance text-5xl font-bold tracking-tight sm:text-7xl" style={{ animationDelay: '0.1s' }}>
-          Smarter Solar. <span className="text-primary">Better Energy.</span>
+          Intelligent Monitoring. <span className="text-primary">Smarter Solar Energy.</span>
         </h1>
         <p className="fade-up mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground" style={{ animationDelay: '0.2s' }}>
           An engineering project combining embedded systems, IoT sensors, and data analytics to monitor solar performance, detect faults early, and enable preventive maintenance.
